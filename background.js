@@ -1,14 +1,19 @@
 const PAGE = chrome.runtime.getURL("teleprompter.html");
 
+// Uses runtime.getContexts (no "tabs" permission needed) to find our own open pages.
+async function pageContexts() {
+  const ctx = await chrome.runtime.getContexts({ contextTypes: ["TAB"] });
+  return ctx.filter((c) => c.documentUrl && c.documentUrl.startsWith(PAGE));
+}
+
 async function findExisting() {
-  const tabs = await chrome.tabs.query({ url: PAGE + "*" });
-  return tabs[0];
+  return (await pageContexts())[0];
 }
 
 chrome.action.onClicked.addListener(async () => {
   const existing = await findExisting();
   if (existing) {
-    await chrome.tabs.update(existing.id, { active: true });
+    await chrome.tabs.update(existing.tabId, { active: true });
     await chrome.windows.update(existing.windowId, { focused: true });
     return;
   }
@@ -33,8 +38,8 @@ chrome.action.onClicked.addListener(async () => {
 // Remember popup window position/size.
 chrome.windows.onBoundsChanged.addListener(async (win) => {
   if (win.type !== "popup") return;
-  const tabs = await chrome.tabs.query({ windowId: win.id });
-  if (!tabs.some((t) => t.url && t.url.startsWith(PAGE))) return;
+  const pages = await pageContexts();
+  if (!pages.some((c) => c.windowId === win.id)) return;
   chrome.storage.local.set({
     winBounds: { width: win.width, height: win.height, left: win.left, top: win.top },
   });

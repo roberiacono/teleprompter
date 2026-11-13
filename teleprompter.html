@@ -1,109 +1,110 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teleprompter</title>
+  <title>LeggioPrompter</title>
   <link rel="stylesheet" href="teleprompter.css">
 </head>
 <body>
   <!-- ============ EDITOR ============ -->
   <main id="editor" class="view">
     <header class="ed-header">
-      <h1>Teleprompter</h1>
+      <h1>LeggioPrompter</h1>
       <span id="stats" class="muted"></span>
     </header>
 
     <textarea id="script" spellcheck="false"
-      placeholder="Incolla qui il tuo testo…"></textarea>
+      data-i18n-placeholder="scriptPlaceholder"
+      placeholder="Paste your text here…"></textarea>
 
     <section class="settings">
       <label class="field">
-        <span>Velocità <output id="speedOut"></output></span>
+        <span><span data-i18n="labelSpeed">Speed</span> <output id="speedOut"></output></span>
         <input type="range" id="speed" min="1" max="20" step="1">
       </label>
       <label class="field">
-        <span>Dimensione testo <output id="fontOut"></output></span>
+        <span><span data-i18n="labelFontSize">Text size</span> <output id="fontOut"></output></span>
         <input type="range" id="fontSize" min="24" max="140" step="2">
       </label>
       <label class="field">
-        <span>Larghezza testo <output id="widthOut"></output></span>
+        <span><span data-i18n="labelWidth">Text width</span> <output id="widthOut"></output></span>
         <input type="range" id="width" min="30" max="100" step="5">
       </label>
       <label class="field">
-        <span>Interlinea <output id="lineOut"></output></span>
+        <span><span data-i18n="labelLineHeight">Line spacing</span> <output id="lineOut"></output></span>
         <input type="range" id="lineHeight" min="1" max="2.4" step="0.1">
       </label>
       <label class="field">
-        <span>Conto alla rovescia</span>
+        <span data-i18n="labelCountdown">Countdown</span>
         <select id="countdown">
-          <option value="0">Nessuno</option>
-          <option value="3">3 secondi</option>
-          <option value="5">5 secondi</option>
-          <option value="10">10 secondi</option>
+          <option value="0" data-i18n="countdownNone">None</option>
+          <option value="3" data-i18n="countdown3">3 seconds</option>
+          <option value="5" data-i18n="countdown5">5 seconds</option>
+          <option value="10" data-i18n="countdown10">10 seconds</option>
         </select>
       </label>
       <label class="field">
-        <span>Tema</span>
+        <span data-i18n="labelTheme">Theme</span>
         <select id="theme">
-          <option value="dark">Bianco su nero</option>
-          <option value="light">Nero su bianco</option>
-          <option value="yellow">Giallo su nero</option>
-          <option value="green">Verde su nero</option>
+          <option value="dark" data-i18n="themeDark">White on black</option>
+          <option value="light" data-i18n="themeLight">Black on white</option>
+          <option value="yellow" data-i18n="themeYellow">Yellow on black</option>
+          <option value="green" data-i18n="themeGreen">Green on black</option>
         </select>
       </label>
       <label class="field">
-        <span>Allineamento</span>
+        <span data-i18n="labelAlign">Alignment</span>
         <select id="align">
-          <option value="left">Sinistra</option>
-          <option value="center">Centrato</option>
+          <option value="left" data-i18n="alignLeft">Left</option>
+          <option value="center" data-i18n="alignCenter">Centered</option>
         </select>
       </label>
       <label class="field">
-        <span>Apri estensione in</span>
+        <span data-i18n="labelOpenMode">Open extension in</span>
         <select id="openMode">
-          <option value="window">Finestra separata</option>
-          <option value="tab">Nuova scheda</option>
+          <option value="window" data-i18n="openModeWindow">Separate window</option>
+          <option value="tab" data-i18n="openModeTab">New tab</option>
         </select>
       </label>
       <label class="field">
-        <span>Camera</span>
+        <span data-i18n="labelCamera">Camera</span>
         <select id="camMode">
-          <option value="off">Spenta</option>
-          <option value="bg">Sfondo (testo sopra)</option>
-          <option value="bubble">Riquadro mobile</option>
+          <option value="off" data-i18n="camOff">Off</option>
+          <option value="bg" data-i18n="camBg">Background (text on top)</option>
+          <option value="bubble" data-i18n="camBubble">Floating box</option>
         </select>
       </label>
       <label class="field" data-cam="bg">
-        <span>Oscuramento sfondo <output id="dimOut"></output></span>
+        <span><span data-i18n="labelCamDim">Background dimming</span> <output id="dimOut"></output></span>
         <input type="range" id="camDim" min="0" max="90" step="5">
       </label>
       <div class="checks">
-        <label><input type="checkbox" id="camMirror"> Camera a specchio (selfie)</label>
-        <label><input type="checkbox" id="mirrorH"> Specchia orizzontale</label>
-        <label><input type="checkbox" id="mirrorV"> Specchia verticale</label>
-        <label><input type="checkbox" id="guide"> Linea guida di lettura</label>
+        <label><input type="checkbox" id="camMirror"> <span data-i18n="checkCamMirror">Mirror camera (selfie)</span></label>
+        <label><input type="checkbox" id="mirrorH"> <span data-i18n="checkMirrorH">Mirror horizontally</span></label>
+        <label><input type="checkbox" id="mirrorV"> <span data-i18n="checkMirrorV">Mirror vertically</span></label>
+        <label><input type="checkbox" id="guide"> <span data-i18n="checkGuide">Reading guide line</span></label>
       </div>
     </section>
 
     <footer class="ed-footer">
       <details class="shortcuts">
-        <summary>Scorciatoie da tastiera</summary>
+        <summary data-i18n="shortcutsTitle">Keyboard shortcuts</summary>
         <ul>
-          <li><kbd>Spazio</kbd> avvia / pausa</li>
-          <li><kbd>↑</kbd> <kbd>↓</kbd> velocità</li>
-          <li><kbd>+</kbd> <kbd>−</kbd> dimensione testo</li>
-          <li><kbd>PgUp</kbd> <kbd>PgDn</kbd> / rotellina: scorri a mano</li>
-          <li><kbd>R</kbd> torna all'inizio</li>
-          <li><kbd>M</kbd> specchia</li>
-          <li><kbd>[</kbd> <kbd>]</kbd> larghezza testo</li>
-          <li><kbd>C</kbd> camera: spenta / sfondo / riquadro</li>
-          <li><kbd>D</kbd> oscuramento sfondo camera</li>
-          <li><kbd>F</kbd> schermo intero</li>
-          <li><kbd>Esc</kbd> torna all'editor</li>
+          <li><kbd data-i18n="keySpace">Space</kbd> <span data-i18n="scPlayPause">play / pause</span></li>
+          <li><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="scSpeed">speed</span></li>
+          <li><kbd>+</kbd> <kbd>−</kbd> <span data-i18n="scFontSize">text size</span></li>
+          <li><kbd>PgUp</kbd> <kbd>PgDn</kbd> <span data-i18n="scScroll">/ mouse wheel: scroll manually</span></li>
+          <li><kbd>R</kbd> <span data-i18n="scReset">back to start</span></li>
+          <li><kbd>M</kbd> <span data-i18n="scMirror">mirror</span></li>
+          <li><kbd>[</kbd> <kbd>]</kbd> <span data-i18n="scWidth">text width</span></li>
+          <li><kbd>C</kbd> <span data-i18n="scCamera">camera: off / background / box</span></li>
+          <li><kbd>D</kbd> <span data-i18n="scDim">camera background dimming</span></li>
+          <li><kbd>F</kbd> <span data-i18n="scFullscreen">full screen</span></li>
+          <li><kbd>Esc</kbd> <span data-i18n="scEditor">back to editor</span></li>
         </ul>
       </details>
-      <button id="start" class="primary">▶ Avvia teleprompter</button>
+      <button id="start" class="primary" data-i18n="startButton">▶ Start teleprompter</button>
     </footer>
   </main>
 
@@ -114,7 +115,7 @@
     <div id="viewport">
       <div id="content"></div>
     </div>
-    <div id="camBubble" class="hidden" title="Trascina per spostare, angolo in basso a destra per ridimensionare">
+    <div id="camBubble" class="hidden" data-i18n-title="bubbleTitle" title="Drag to move, bottom-right corner to resize">
       <video id="camBubbleVideo" class="cam-video" autoplay muted playsinline></video>
     </div>
     <div id="toast" class="hidden"></div>
@@ -123,26 +124,26 @@
     <div id="progress"><div id="progressBar"></div></div>
 
     <nav id="controls">
-      <button id="btnBack" title="Editor (Esc)">✎</button>
-      <button id="btnReset" title="Dall'inizio (R)">⏮</button>
-      <button id="btnPlay" class="primary" title="Avvia/pausa (Spazio)">▶</button>
+      <button id="btnBack" data-i18n-title="btnBack" title="Editor (Esc)">✎</button>
+      <button id="btnReset" data-i18n-title="btnReset" title="From the start (R)">⏮</button>
+      <button id="btnPlay" class="primary" data-i18n-title="btnPlay" title="Play/pause (Space)">▶</button>
       <span class="ctl-group">
-        <button id="btnSlower" title="Più lento (↓)">−</button>
+        <button id="btnSlower" data-i18n-title="btnSlower" title="Slower (↓)">−</button>
         <span id="speedLabel" class="ctl-label"></span>
-        <button id="btnFaster" title="Più veloce (↑)">+</button>
+        <button id="btnFaster" data-i18n-title="btnFaster" title="Faster (↑)">+</button>
       </span>
       <span class="ctl-group">
-        <button id="btnSmaller" title="Testo più piccolo (−)">A−</button>
-        <button id="btnBigger" title="Testo più grande (+)">A+</button>
+        <button id="btnSmaller" data-i18n-title="btnSmaller" title="Smaller text (−)">A−</button>
+        <button id="btnBigger" data-i18n-title="btnBigger" title="Bigger text (+)">A+</button>
       </span>
       <span class="ctl-group">
-        <button id="btnNarrower" title="Testo più stretto ([)">⇥⇤</button>
+        <button id="btnNarrower" data-i18n-title="btnNarrower" title="Narrower text ([)">⇥⇤</button>
         <span id="widthLabel" class="ctl-label"></span>
-        <button id="btnWider" title="Testo più largo (])">⇤⇥</button>
+        <button id="btnWider" data-i18n-title="btnWider" title="Wider text (])">⇤⇥</button>
       </span>
-      <button id="btnMirror" title="Specchia (M)">⇋</button>
-      <button id="btnCam" title="Camera (C)">📷</button>
-      <button id="btnFull" title="Schermo intero (F)">⛶</button>
+      <button id="btnMirror" data-i18n-title="btnMirror" title="Mirror (M)">⇋</button>
+      <button id="btnCam" data-i18n-title="btnCam" title="Camera (C)">📷</button>
+      <button id="btnFull" data-i18n-title="btnFull" title="Full screen (F)">⛶</button>
     </nav>
   </div>
 

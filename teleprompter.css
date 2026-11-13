@@ -207,7 +207,7 @@ kbd {
   height: 100%;
 }
 
-/* Velo scuro sopra il video: il testo resta protagonista (opacità regolabile) */
+/* Dark veil over the video: keeps the text in focus (adjustable opacity) */
 #camShade {
   position: absolute;
   inset: 0;
@@ -216,7 +216,7 @@ kbd {
   pointer-events: none;
 }
 
-/* Modalità SFONDO: video a tutto schermo dietro, testo sopra a piena altezza */
+/* BACKGROUND mode: full-screen video behind, text on top at full height */
 #prompter.cam-bg { background: #000; }
 #prompter.cam-bg #content {
   color: #fff;

@@ -2,6 +2,18 @@
 
 const $ = (id) => document.getElementById(id);
 
+// ---------- i18n ----------
+// Falls back to the key itself if a message is missing.
+const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
+
+function applyI18n() {
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = t(el.dataset.i18nPlaceholder);
+}
+applyI18n();
+
 const DEFAULTS = {
   text: "",
   speed: 5,
@@ -16,14 +28,14 @@ const DEFAULTS = {
   mirrorV: false,
   guide: true,
   camMode: "off",      // off | bg | bubble
-  camDim: 55,          // % oscuramento in modalità sfondo
+  camDim: 55,          // % dimming in background mode
   camMirror: true,
   camBubble: null,     // { left, top, width, height } in px
 };
 
 let s = { ...DEFAULTS };
 
-// ---------- Persistenza ----------
+// ---------- Persistence ----------
 let saveTimer;
 function save() {
   clearTimeout(saveTimer);
@@ -62,12 +74,13 @@ function renderOutputs() {
   }
 
   const words = (s.text.match(/\S+/g) || []).length;
-  const mins = words / 150; // parlato medio ~150 parole/min
+  const mins = words / 150; // average speech ~150 words/min
   const m = Math.floor(mins);
   const sec = Math.round((mins - m) * 60);
-  $("stats").textContent = words
-    ? `${words} parole · ~${m}:${String(sec).padStart(2, "0")} min di lettura`
-    : "";
+  const time = `${m}:${String(sec).padStart(2, "0")}`;
+  $("stats").textContent = !words ? ""
+    : words === 1 ? t("statsWordOne", [time])
+    : t("statsWords", [String(words), time]);
 }
 
 function fillEditor() {
@@ -105,17 +118,17 @@ const content = $("content");
 const controls = $("controls");
 const btnPlay = $("btnPlay");
 
-let pos = 0;          // px scrollati
+let pos = 0;          // px scrolled
 let playing = false;
 let lastTs = 0;
 let rafId = 0;
 let countdownTimer = 0;
 let inPrompter = false;
 
-const GUIDE_RATIO = 0.35; // posizione linea guida (dall'alto)
+const GUIDE_RATIO = 0.35; // guide line position (from the top)
 
 function pxPerSecond() {
-  // velocità proporzionale alla dimensione della riga, così resta coerente al variare del font
+  // speed proportional to line size, so it stays consistent when the font changes
   return (s.speed * s.fontSize * s.lineHeight) / 15;
 }
 
@@ -250,7 +263,7 @@ function changeDim(d) {
   renderOutputs();
   applyStyle();
   save();
-  if (s.camMode === "bg") toast("Oscuramento sfondo: " + s.camDim + "%", 1200);
+  if (s.camMode === "bg") toast(t("toastDim", [String(s.camDim)]), 1200);
 }
 
 function toggleMirror() {
@@ -268,7 +281,7 @@ function toggleFullscreen() {
 function openPrompter() {
   if (!s.text.trim()) {
     els.script.focus();
-    els.script.placeholder = "Prima incolla un testo qui 🙂";
+    els.script.placeholder = t("scriptPlaceholderEmpty");
     return;
   }
   content.textContent = s.text;
@@ -293,7 +306,7 @@ function closePrompter() {
   fillEditor();
 }
 
-// Barra controlli che si nasconde durante la lettura
+// Control bar that hides while reading
 let idleTimer;
 function showControls() {
   controls.classList.remove("idle");
@@ -312,7 +325,7 @@ function scheduleIdle() {
 }
 prompter.addEventListener("mousemove", showControls);
 
-// Pulsanti
+// Buttons
 btnPlay.addEventListener("click", toggle);
 $("btnBack").addEventListener("click", closePrompter);
 $("btnReset").addEventListener("click", reset);
@@ -325,23 +338,23 @@ $("btnNarrower").addEventListener("click", () => changeWidth(-5));
 $("btnWider").addEventListener("click", () => changeWidth(5));
 $("btnFull").addEventListener("click", toggleFullscreen);
 
-// Clic sul testo = play/pausa
+// Click on text = play/pause
 viewport.addEventListener("click", toggle);
 
-// Rotellina = scorrimento manuale
+// Mouse wheel = manual scrolling
 prompter.addEventListener("wheel", (e) => {
   e.preventDefault();
   pos += (s.mirrorV ? -1 : 1) * e.deltaY;
   render();
 }, { passive: false });
 
-// Tastiera
+// Keyboard
 document.addEventListener("keydown", (e) => {
   if (!inPrompter) {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); openPrompter(); }
     return;
   }
-  // evita che Spazio/Invio "clicchino" anche il pulsante col focus
+  // prevent Space/Enter from also "clicking" the focused button
   if (document.activeElement && document.activeElement.tagName === "BUTTON") document.activeElement.blur();
   const page = viewport.clientHeight * 0.6;
   switch (e.key) {
@@ -386,7 +399,7 @@ const btnCam = $("btnCam");
 let camStream = null;
 let camStarting = null;
 
-const CAM_LABELS = { off: "Camera spenta", bg: "Camera: sfondo", bubble: "Camera: riquadro" };
+const CAM_LABELS = { off: t("camStatusOff"), bg: t("camStatusBg"), bubble: t("camStatusBubble") };
 
 function toast(msg, ms = 4000, isError = false) {
   const el = $("toast");
@@ -405,10 +418,10 @@ async function startCamera() {
       .then((st) => { camStream = st; camBg.srcObject = st; camBubbleVideo.srcObject = st; return true; })
       .catch((err) => {
         const msg = err && err.name === "NotAllowedError"
-          ? "Accesso alla camera negato. Consentilo dall'icona nella barra degli indirizzi o nelle impostazioni del sito."
+          ? t("errCamDenied")
           : err && err.name === "NotFoundError"
-            ? "Nessuna camera trovata."
-            : "Impossibile avviare la camera: " + (err && err.message || err);
+            ? t("errCamNotFound")
+            : t("errCamGeneric", [String(err && err.message || err)]);
         toast(msg, 6000, true);
         return false;
       })
@@ -464,7 +477,7 @@ function cycleCamera() {
 
 btnCam.addEventListener("click", cycleCamera);
 
-// Riquadro: posizione/dimensione, trascinamento e ridimensionamento
+// Bubble: position/size, dragging and resizing
 function placeBubble() {
   const W = prompter.clientWidth, H = prompter.clientHeight;
   const b = s.camBubble || { width: 240, height: 180, left: W - 240 - 20, top: 20 };
@@ -487,7 +500,7 @@ function saveBubble() {
 let drag = null;
 camBubble.addEventListener("pointerdown", (e) => {
   const r = camBubble.getBoundingClientRect();
-  // l'angolo in basso a destra è riservato al ridimensionamento nativo (resize: both)
+  // the bottom-right corner is reserved for native resizing (resize: both)
   if (e.clientX > r.right - 18 && e.clientY > r.bottom - 18) return;
   e.preventDefault();
   drag = { dx: e.clientX - camBubble.offsetLeft, dy: e.clientY - camBubble.offsetTop };
@@ -514,10 +527,11 @@ new ResizeObserver(() => {
   if (inPrompter && !camBubble.classList.contains("hidden")) saveBubble();
 }).observe(camBubble);
 
-// ---------- Avvio ----------
+// ---------- Startup ----------
 chrome.storage.local.get(["settings", "openMode"]).then(({ settings, openMode }) => {
   s = { ...DEFAULTS, ...(settings || {}) };
   if (openMode) s.openMode = openMode;
+  if (!["off", "bg", "bubble"].includes(s.camMode)) s.camMode = "off";
   fillEditor();
   els.script.focus();
 });

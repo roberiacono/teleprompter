@@ -1,0 +1,241 @@
+{
+  "extName": {
+    "message": "LeggioPrompter – Teleprompter con camera"
+  },
+  "extShortName": {
+    "message": "LeggioPrompter"
+  },
+  "extDescription": {
+    "message": "LeggioPrompter: teleprompter a schermo con camera. Incolla il testo, scegli la velocità e leggi guardando in camera."
+  },
+  "actionTitle": {
+    "message": "Apri LeggioPrompter"
+  },
+  "commandOpen": {
+    "message": "Apri LeggioPrompter"
+  },
+  "scriptPlaceholder": {
+    "message": "Incolla qui il tuo testo…"
+  },
+  "scriptPlaceholderEmpty": {
+    "message": "Prima incolla un testo qui 🙂"
+  },
+  "labelSpeed": {
+    "message": "Velocità"
+  },
+  "labelFontSize": {
+    "message": "Dimensione testo"
+  },
+  "labelWidth": {
+    "message": "Larghezza testo"
+  },
+  "labelLineHeight": {
+    "message": "Interlinea"
+  },
+  "labelCountdown": {
+    "message": "Conto alla rovescia"
+  },
+  "countdownNone": {
+    "message": "Nessuno"
+  },
+  "countdown3": {
+    "message": "3 secondi"
+  },
+  "countdown5": {
+    "message": "5 secondi"
+  },
+  "countdown10": {
+    "message": "10 secondi"
+  },
+  "labelTheme": {
+    "message": "Tema"
+  },
+  "themeDark": {
+    "message": "Bianco su nero"
+  },
+  "themeLight": {
+    "message": "Nero su bianco"
+  },
+  "themeYellow": {
+    "message": "Giallo su nero"
+  },
+  "themeGreen": {
+    "message": "Verde su nero"
+  },
+  "labelAlign": {
+    "message": "Allineamento"
+  },
+  "alignLeft": {
+    "message": "Sinistra"
+  },
+  "alignCenter": {
+    "message": "Centrato"
+  },
+  "labelOpenMode": {
+    "message": "Apri estensione in"
+  },
+  "openModeWindow": {
+    "message": "Finestra separata"
+  },
+  "openModeTab": {
+    "message": "Nuova scheda"
+  },
+  "labelCamera": {
+    "message": "Camera"
+  },
+  "camOff": {
+    "message": "Spenta"
+  },
+  "camBg": {
+    "message": "Sfondo (testo sopra)"
+  },
+  "camBubble": {
+    "message": "Riquadro mobile"
+  },
+  "labelCamDim": {
+    "message": "Oscuramento sfondo"
+  },
+  "checkCamMirror": {
+    "message": "Camera a specchio (selfie)"
+  },
+  "checkMirrorH": {
+    "message": "Specchia orizzontale"
+  },
+  "checkMirrorV": {
+    "message": "Specchia verticale"
+  },
+  "checkGuide": {
+    "message": "Linea guida di lettura"
+  },
+  "shortcutsTitle": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "keySpace": {
+    "message": "Spazio"
+  },
+  "scPlayPause": {
+    "message": "avvia / pausa"
+  },
+  "scSpeed": {
+    "message": "velocità"
+  },
+  "scFontSize": {
+    "message": "dimensione testo"
+  },
+  "scScroll": {
+    "message": "/ rotellina: scorri a mano"
+  },
+  "scReset": {
+    "message": "torna all'inizio"
+  },
+  "scMirror": {
+    "message": "specchia"
+  },
+  "scWidth": {
+    "message": "larghezza testo"
+  },
+  "scCamera": {
+    "message": "camera: spenta / sfondo / riquadro"
+  },
+  "scDim": {
+    "message": "oscuramento sfondo camera"
+  },
+  "scFullscreen": {
+    "message": "schermo intero"
+  },
+  "scEditor": {
+    "message": "torna all'editor"
+  },
+  "startButton": {
+    "message": "▶ Avvia teleprompter"
+  },
+  "bubbleTitle": {
+    "message": "Trascina per spostare, angolo in basso a destra per ridimensionare"
+  },
+  "btnBack": {
+    "message": "Editor (Esc)"
+  },
+  "btnReset": {
+    "message": "Dall'inizio (R)"
+  },
+  "btnPlay": {
+    "message": "Avvia/pausa (Spazio)"
+  },
+  "btnSlower": {
+    "message": "Più lento (↓)"
+  },
+  "btnFaster": {
+    "message": "Più veloce (↑)"
+  },
+  "btnSmaller": {
+    "message": "Testo più piccolo (−)"
+  },
+  "btnBigger": {
+    "message": "Testo più grande (+)"
+  },
+  "btnNarrower": {
+    "message": "Testo più stretto ([)"
+  },
+  "btnWider": {
+    "message": "Testo più largo (])"
+  },
+  "btnMirror": {
+    "message": "Specchia (M)"
+  },
+  "btnCam": {
+    "message": "Camera (C)"
+  },
+  "btnFull": {
+    "message": "Schermo intero (F)"
+  },
+  "camStatusOff": {
+    "message": "Camera spenta"
+  },
+  "camStatusBg": {
+    "message": "Camera: sfondo"
+  },
+  "camStatusBubble": {
+    "message": "Camera: riquadro"
+  },
+  "errCamDenied": {
+    "message": "Accesso alla camera negato. Consentilo dall'icona nella barra degli indirizzi o nelle impostazioni del sito."
+  },
+  "errCamNotFound": {
+    "message": "Nessuna camera trovata."
+  },
+  "statsWords": {
+    "message": "$WORDS$ parole · ~$TIME$ min di lettura",
+    "placeholders": {
+      "words": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "statsWordOne": {
+    "message": "1 parola · ~$TIME$ min di lettura",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastDim": {
+    "message": "Oscuramento sfondo: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCamGeneric": {
+    "message": "Impossibile avviare la camera: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

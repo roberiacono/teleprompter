@@ -1,0 +1,241 @@
+{
+  "extName": {
+    "message": "LeggioPrompter – Teleprompter with camera"
+  },
+  "extShortName": {
+    "message": "LeggioPrompter"
+  },
+  "extDescription": {
+    "message": "LeggioPrompter: on-screen teleprompter with camera. Paste your text, pick a speed and read while looking at the camera."
+  },
+  "actionTitle": {
+    "message": "Open LeggioPrompter"
+  },
+  "commandOpen": {
+    "message": "Open LeggioPrompter"
+  },
+  "scriptPlaceholder": {
+    "message": "Paste your text here…"
+  },
+  "scriptPlaceholderEmpty": {
+    "message": "Paste some text here first 🙂"
+  },
+  "labelSpeed": {
+    "message": "Speed"
+  },
+  "labelFontSize": {
+    "message": "Text size"
+  },
+  "labelWidth": {
+    "message": "Text width"
+  },
+  "labelLineHeight": {
+    "message": "Line spacing"
+  },
+  "labelCountdown": {
+    "message": "Countdown"
+  },
+  "countdownNone": {
+    "message": "None"
+  },
+  "countdown3": {
+    "message": "3 seconds"
+  },
+  "countdown5": {
+    "message": "5 seconds"
+  },
+  "countdown10": {
+    "message": "10 seconds"
+  },
+  "labelTheme": {
+    "message": "Theme"
+  },
+  "themeDark": {
+    "message": "White on black"
+  },
+  "themeLight": {
+    "message": "Black on white"
+  },
+  "themeYellow": {
+    "message": "Yellow on black"
+  },
+  "themeGreen": {
+    "message": "Green on black"
+  },
+  "labelAlign": {
+    "message": "Alignment"
+  },
+  "alignLeft": {
+    "message": "Left"
+  },
+  "alignCenter": {
+    "message": "Centered"
+  },
+  "labelOpenMode": {
+    "message": "Open extension in"
+  },
+  "openModeWindow": {
+    "message": "Separate window"
+  },
+  "openModeTab": {
+    "message": "New tab"
+  },
+  "labelCamera": {
+    "message": "Camera"
+  },
+  "camOff": {
+    "message": "Off"
+  },
+  "camBg": {
+    "message": "Background (text on top)"
+  },
+  "camBubble": {
+    "message": "Floating box"
+  },
+  "labelCamDim": {
+    "message": "Background dimming"
+  },
+  "checkCamMirror": {
+    "message": "Mirror camera (selfie)"
+  },
+  "checkMirrorH": {
+    "message": "Mirror horizontally"
+  },
+  "checkMirrorV": {
+    "message": "Mirror vertically"
+  },
+  "checkGuide": {
+    "message": "Reading guide line"
+  },
+  "shortcutsTitle": {
+    "message": "Keyboard shortcuts"
+  },
+  "keySpace": {
+    "message": "Space"
+  },
+  "scPlayPause": {
+    "message": "play / pause"
+  },
+  "scSpeed": {
+    "message": "speed"
+  },
+  "scFontSize": {
+    "message": "text size"
+  },
+  "scScroll": {
+    "message": "/ mouse wheel: scroll manually"
+  },
+  "scReset": {
+    "message": "back to start"
+  },
+  "scMirror": {
+    "message": "mirror"
+  },
+  "scWidth": {
+    "message": "text width"
+  },
+  "scCamera": {
+    "message": "camera: off / background / box"
+  },
+  "scDim": {
+    "message": "camera background dimming"
+  },
+  "scFullscreen": {
+    "message": "full screen"
+  },
+  "scEditor": {
+    "message": "back to editor"
+  },
+  "startButton": {
+    "message": "▶ Start teleprompter"
+  },
+  "bubbleTitle": {
+    "message": "Drag to move, bottom-right corner to resize"
+  },
+  "btnBack": {
+    "message": "Editor (Esc)"
+  },
+  "btnReset": {
+    "message": "From the start (R)"
+  },
+  "btnPlay": {
+    "message": "Play/pause (Space)"
+  },
+  "btnSlower": {
+    "message": "Slower (↓)"
+  },
+  "btnFaster": {
+    "message": "Faster (↑)"
+  },
+  "btnSmaller": {
+    "message": "Smaller text (−)"
+  },
+  "btnBigger": {
+    "message": "Bigger text (+)"
+  },
+  "btnNarrower": {
+    "message": "Narrower text ([)"
+  },
+  "btnWider": {
+    "message": "Wider text (])"
+  },
+  "btnMirror": {
+    "message": "Mirror (M)"
+  },
+  "btnCam": {
+    "message": "Camera (C)"
+  },
+  "btnFull": {
+    "message": "Full screen (F)"
+  },
+  "camStatusOff": {
+    "message": "Camera off"
+  },
+  "camStatusBg": {
+    "message": "Camera: background"
+  },
+  "camStatusBubble": {
+    "message": "Camera: box"
+  },
+  "errCamDenied": {
+    "message": "Camera access denied. Allow it from the icon in the address bar or in the site settings."
+  },
+  "errCamNotFound": {
+    "message": "No camera found."
+  },
+  "statsWords": {
+    "message": "$WORDS$ words · ~$TIME$ min read",
+    "placeholders": {
+      "words": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "statsWordOne": {
+    "message": "1 word · ~$TIME$ min read",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastDim": {
+    "message": "Background dimming: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCamGeneric": {
+    "message": "Unable to start the camera: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

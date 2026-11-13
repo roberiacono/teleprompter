@@ -30,7 +30,7 @@ chrome.action.onClicked.addListener(async () => {
   });
 });
 
-// Ricorda posizione/dimensione della finestra popup.
+// Remember popup window position/size.
 chrome.windows.onBoundsChanged.addListener(async (win) => {
   if (win.type !== "popup") return;
   const tabs = await chrome.tabs.query({ windowId: win.id });

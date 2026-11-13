@@ -1,0 +1,260 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --border: #2a2f3a;
+  --text: #e8eaf0;
+  --muted: #8a91a0;
+  --accent: #4f8cff;
+  --accent-hover: #6b9fff;
+
+  --p-bg: #000;
+  --p-fg: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.primary:hover { background: var(--accent-hover); }
+
+/* ============ EDITOR ============ */
+#editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 20px;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ed-header { display: flex; align-items: baseline; justify-content: space-between; }
+.ed-header h1 { margin: 0; font-size: 20px; }
+
+#script {
+  flex: 1;
+  min-height: 140px;
+  resize: none;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font: 16px/1.5 system-ui, sans-serif;
+  outline: none;
+}
+#script:focus { border-color: var(--accent); }
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 18px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.field output { color: var(--text); font-weight: 600; margin-left: 4px; }
+.field input[type="range"] { accent-color: var(--accent); width: 100%; }
+.field select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.checks {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+}
+.checks input { accent-color: var(--accent); }
+
+.ed-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ed-footer .primary { font-size: 16px; padding: 12px 22px; }
+
+.shortcuts { font-size: 13px; color: var(--muted); }
+.shortcuts summary { cursor: pointer; }
+.shortcuts ul { margin: 8px 0 0; padding-left: 18px; columns: 2; }
+kbd {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ============ PROMPTER ============ */
+#prompter {
+  position: fixed;
+  inset: 0;
+  background: var(--p-bg);
+  color: var(--p-fg);
+  overflow: hidden;
+}
+
+#viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#content {
+  margin: 0 auto;
+  padding: 0 4vw;
+  font-weight: 600;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  will-change: transform;
+}
+#content p { margin: 0 0 0.6em; }
+
+#prompter.theme-light  { --p-bg: #fff;  --p-fg: #000; }
+#prompter.theme-yellow { --p-bg: #000;  --p-fg: #ffd400; }
+#prompter.theme-green  { --p-bg: #000;  --p-fg: #39ff6a; }
+
+#guideLine {
+  position: absolute;
+  left: 0; right: 0;
+  top: 35%;
+  height: 0;
+  border-top: 2px solid rgba(255, 60, 60, 0.75);
+  pointer-events: none;
+}
+#guideLine::before, #guideLine::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  border: 8px solid transparent;
+}
+#guideLine::before { left: 0;  border-left-color: rgba(255, 60, 60, 0.9); }
+#guideLine::after  { right: 0; border-right-color: rgba(255, 60, 60, 0.9); }
+
+#countdownOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30vmin;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+#progress {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: rgba(128, 128, 128, 0.2);
+}
+#progressBar { height: 100%; width: 0; background: var(--accent); }
+
+#controls {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(20, 22, 28, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+#controls button { min-width: 40px; padding: 6px 10px; }
+#controls.idle { opacity: 0; pointer-events: none; }
+#prompter.idle-cursor { cursor: none; }
+
+#controls button.on { border-color: var(--accent); background: rgba(79, 140, 255, 0.25); }
+
+/* ============ CAMERA ============ */
+.cam-video { display: block; object-fit: cover; background: #000; }
+.cam-video.mirrored { transform: scaleX(-1); }
+
+#camBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Velo scuro sopra il video: il testo resta protagonista (opacità regolabile) */
+#camShade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Modalità SFONDO: video a tutto schermo dietro, testo sopra a piena altezza */
+#prompter.cam-bg { background: #000; }
+#prompter.cam-bg #content {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+#camBubble {
+  position: absolute;
+  width: 240px;
+  height: 180px;
+  min-width: 120px;
+  min-height: 90px;
+  border-radius: 14px;
+  overflow: hidden;
+  resize: both;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  cursor: grab;
+  touch-action: none;
+}
+#camBubble.dragging { cursor: grabbing; }
+#camBubble video { width: 100%; height: 100%; pointer-events: none; }
+
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(20, 22, 28, 0.9);
+  border: 1px solid var(--border);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+#toast.error { background: rgba(200, 40, 40, 0.92); border-color: transparent; }
+
+.ctl-group { display: inline-flex; align-items: center; gap: 4px; }
+.ctl-label { min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; color: var(--text); font-size: 14px; }

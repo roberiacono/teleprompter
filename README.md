@@ -57,6 +57,8 @@ The extension is not on the Chrome Web Store: load it unpacked.
 
 Your camera video stays on your computer: it is never recorded, saved or sent anywhere. Your script and settings are stored locally in your browser (`chrome.storage`). No account, no tracking, no network requests.
 
+Full text: [privacy policy](docs/privacy-policy.html) (English and Italian).
+
 ## Project structure
 
 ```

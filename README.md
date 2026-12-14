@@ -3,7 +3,7 @@
 **An on-screen teleprompter with camera, right in your browser.**
 Paste your script, pick a speed and read it while looking straight into the camera.
 
-![LeggioPrompter](store/en/promo-marquee-1400x560.png)
+![LeggioPrompter](docs/images/promo-marquee-1400x560.png)
 
 Great for YouTube and social videos, online classes, video calls, presentations and podcasts.
 
@@ -24,8 +24,8 @@ Great for YouTube and social videos, online classes, video calls, presentations 
 
 | | |
 |---|---|
-| ![Editor](store/en/screenshot-1-1280x800.png) | ![Teleprompter](store/en/screenshot-2-1280x800.png) |
-| ![Camera](store/en/screenshot-3-1280x800.png) | ![Settings](store/en/screenshot-4-1280x800.png) |
+| ![Editor](docs/images/screenshot-1-1280x800.png) | ![Camera in a box](docs/images/screenshot-2-1280x800.png) |
+| ![Full-screen camera](docs/images/screenshot-3-1280x800.png) | ![Yellow theme with guide line](docs/images/screenshot-4-1280x800.png) |
 
 ## Installation
 
@@ -69,7 +69,7 @@ teleprompter.js      Scrolling, camera, settings, shortcuts
 teleprompter.css     Styles
 _locales/            English (default) and Italian strings
 icons/               Extension icons
-store/               Promo images and screenshots
+docs/                Privacy policy and README images
 ```
 
 No build step and no dependencies: edit the files and reload the extension in `chrome://extensions`.
